@@ -1,0 +1,61 @@
+
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header bg-light">
+          <h1 class="h4 mb-0">
+            <i class="fa-regular fa-file-lines me-2"></i>Tâche #<%= @task.id %>
+          </h1>
+        </div>
+
+        <div class="card-body">
+          <div class="mb-4">
+            <h2 class="h5 text-primary">
+              <i class="fa-solid fa-heading me-2"></i><%= @task.title %>
+            </h2>
+          </div>
+
+          <div class="mb-3">
+            <p class="mb-1">
+              <strong>
+                <i class="fa-solid fa-align-left me-2"></i>Détails :
+              </strong>
+            </p>
+            <p class="text-muted"><%= @task.details %></p>
+          </div>
+
+          <div class="mb-4">
+            <p class="mb-1">
+              <strong>
+                <i class="fa-regular fa-square-check me-2"></i>Statut :
+              </strong>
+            </p>
+            <span class="badge <%= @task.completed ? 'bg-success' : 'bg-warning' %>">
+              <%= @task.completed ? 'Terminée ✓' : 'En cours...' %>
+            </span>
+          </div>
+        </div>
+
+        <div class="card-footer bg-white">
+          <div class="d-flex gap-2 flex-wrap">
+            <%= link_to tasks_path, class: "btn btn-outline-secondary" do %>
+              <i class="fa-solid fa-arrow-left me-2"></i>Retour à la liste
+            <% end %>
+
+            <%= link_to edit_task_path(@task), class: "btn btn-outline-primary" do %>
+              <i class="fa-solid fa-pen me-2"></i>Modifier
+            <% end %>
+
+            <%= link_to task_path(@task),
+                class: "btn btn-outline-danger",
+                data: {turbo_method: :delete, turbo_confirm: "Êtes-vous sûr de vouloir supprimer cette tâche ?"} do %>
+              <i class="fa-solid fa-trash me-2"></i>Supprimer
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
